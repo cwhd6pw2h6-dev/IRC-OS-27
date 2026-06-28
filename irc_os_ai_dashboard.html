@@ -1,0 +1,897 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--surface-0);color:var(--text-primary)}
+.shell{display:flex;height:100vh;min-height:700px;overflow:hidden}
+.sidebar{width:220px;min-width:220px;background:var(--surface-1);border-right:0.5px solid var(--border);display:flex;flex-direction:column;padding:0}
+.logo{padding:20px 16px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;background:#E8650A;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:500;flex-shrink:0}
+.logo-text{font-size:15px;font-weight:500;color:var(--text-primary);letter-spacing:-0.3px}
+.logo-sub{font-size:10px;color:var(--text-muted);letter-spacing:0.5px;text-transform:uppercase}
+.nav{padding:12px 8px;flex:1;overflow-y:auto}
+.nav-section{font-size:10px;font-weight:500;color:var(--text-muted);letter-spacing:0.8px;text-transform:uppercase;padding:8px 8px 4px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:var(--radius);cursor:pointer;font-size:13px;color:var(--text-secondary);margin-bottom:2px;transition:all 0.15s}
+.nav-item:hover{background:var(--surface-2);color:var(--text-primary)}
+.nav-item.active{background:#FFF3E8;color:#E8650A}
+.nav-item.active i{color:#E8650A}
+.nav-item i{font-size:16px;width:18px;text-align:center}
+.badge{margin-left:auto;font-size:10px;background:#E8650A;color:#fff;padding:2px 6px;border-radius:10px;font-weight:500}
+.user-area{padding:12px 8px;border-top:0.5px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius);cursor:pointer}
+.user-card:hover{background:var(--surface-2)}
+.avatar{width:30px;height:30px;border-radius:50%;background:#E8650A;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:500;flex-shrink:0}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:11px;color:var(--text-muted)}
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.topbar{padding:12px 24px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--surface-1)}
+.topbar-title{font-size:16px;font-weight:500;flex:1}
+.topbar-sub{font-size:12px;color:var(--text-muted)}
+.tb-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:transparent;cursor:pointer;font-size:12px;color:var(--text-secondary);transition:all 0.15s}
+.tb-btn:hover{background:var(--surface-2);color:var(--text-primary)}
+.tb-btn.accent{background:#E8650A;color:#fff;border-color:#E8650A}
+.tb-btn.accent:hover{background:#D05A08}
+.tb-btn i{font-size:14px}
+.content{flex:1;overflow-y:auto;padding:20px 24px}
+.page{display:none}
+.page.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi-label{font-size:11px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.kpi-val{font-size:22px;font-weight:500;color:var(--text-primary);line-height:1}
+.kpi-delta{font-size:11px;margin-top:4px}
+.kpi-delta.up{color:#0ca30c}
+.kpi-delta.down{color:#d03b3b}
+.kpi-delta.warn{color:#fab219}
+.kpi.accent-border{border-left:3px solid #E8650A}
+.kpi.green-border{border-left:3px solid #0ca30c}
+.kpi.red-border{border-left:3px solid #d03b3b}
+.kpi.yellow-border{border-left:3px solid #fab219}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.card{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:16px}
+.card-title{font-size:13px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.card-title span{color:var(--text-muted);font-size:11px;font-weight:400}
+.cantiere-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.cantiere-row:last-child{border-bottom:none}
+.cantiere-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cantiere-name{font-size:13px;font-weight:500;flex:1}
+.cantiere-meta{font-size:11px;color:var(--text-muted)}
+.progress-bar{height:4px;background:var(--surface-0);border-radius:2px;margin-top:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width 0.5s}
+.status-pill{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500;white-space:nowrap}
+.status-pill.attivo{background:#EAF3DE;color:#3B6D11}
+.status-pill.fermo{background:#FAEEDA;color:#633806}
+.status-pill.completato{background:#E6F1FB;color:#0C447C}
+.ai-panel{background:linear-gradient(135deg,#1a1a19 0%,#2d1a0a 100%);border:0.5px solid #E8650A40;border-radius:12px;padding:16px;margin-bottom:20px}
+.ai-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#E8650A;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.ai-title{font-size:13px;font-weight:500;color:#fff}
+.ai-sub{font-size:11px;color:#E8650A}
+.ai-suggestion{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.05);border-radius:8px;margin-bottom:6px;cursor:pointer;transition:background 0.15s}
+.ai-suggestion:hover{background:rgba(255,255,255,0.1)}
+.ai-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai-icon.warn{background:#fab21920;color:#fab219}
+.ai-icon.ok{background:#0ca30c20;color:#0ca30c}
+.ai-icon.alert{background:#d03b3b20;color:#d03b3b}
+.ai-icon.info{background:#2a78d620;color:#3987e5}
+.ai-text{flex:1}
+.ai-text strong{font-size:12px;color:#fff;font-weight:500}
+.ai-text p{font-size:11px;color:#ffffff80;margin-top:2px;line-height:1.4}
+.operaio-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--border)}
+.operaio-row:last-child{border-bottom:none}
+.op-avatar{width:28px;height:28px;border-radius:50%;background:var(--surface-0);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--text-secondary);flex-shrink:0}
+.op-name{font-size:13px;flex:1}
+.op-role{font-size:11px;color:var(--text-muted)}
+.presence-dot{width:7px;height:7px;border-radius:50%}
+.presence-dot.presente{background:#0ca30c}
+.presence-dot.assente{background:#d03b3b}
+.chart-wrap{position:relative;width:100%;height:180px}
+.section-title{font-size:14px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;border-bottom:0.5px solid var(--border);margin-bottom:16px}
+.tab{padding:8px 14px;font-size:12px;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--text-primary)}
+.tab.active{color:#E8650A;border-bottom-color:#E8650A;font-weight:500}
+.meteo-row{display:flex;gap:8px;margin-bottom:12px}
+.meteo-day{flex:1;background:var(--surface-0);border-radius:8px;padding:8px;text-align:center}
+.meteo-day .day{font-size:10px;color:var(--text-muted)}
+.meteo-day .icon{font-size:18px;margin:4px 0;color:#E8650A}
+.meteo-day .temp{font-size:12px;font-weight:500}
+.timeline-item{display:flex;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.timeline-item:last-child{border-bottom:none}
+.tl-dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.tl-text{flex:1;font-size:12px}
+.tl-time{font-size:11px;color:var(--text-muted)}
+.notif-item{display:flex;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.notif-item:hover{background:var(--surface-2);margin:0 -16px;padding:8px 16px;border-radius:var(--radius)}
+.notif-item:last-child{border-bottom:none}
+.notif-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.notif-text{flex:1}
+.notif-text strong{font-size:12px;font-weight:500;display:block}
+.notif-text span{font-size:11px;color:var(--text-muted)}
+.unread-dot{width:6px;height:6px;border-radius:50%;background:#E8650A;margin-top:5px;flex-shrink:0}
+.cantiere-detail{animation:fadeIn 0.2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.detail-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.detail-title{font-size:20px;font-weight:500}
+.detail-sub{font-size:13px;color:var(--text-muted);margin-top:2px}
+.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat-box{flex:1;min-width:100px;background:var(--surface-0);border:0.5px solid var(--border);border-radius:8px;padding:10px 12px}
+.stat-box label{font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px}
+.stat-box .val{font-size:16px;font-weight:500}
+.diario-item{padding:10px 0;border-bottom:0.5px solid var(--border)}
+.diario-item:last-child{border-bottom:none}
+.diario-date{font-size:11px;color:var(--text-muted);margin-bottom:3px}
+.diario-text{font-size:13px;line-height:1.5}
+</style>
+
+<h2 class="sr-only">IRC OS AI — Gestionale intelligente per imprese edili. Dashboard CEO con KPI cantieri, operai, budget e suggerimenti AI.</h2>
+
+<div class="shell">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-mark"><i class="ti ti-building-factory-2" aria-hidden="true"></i></div>
+      <div>
+        <div class="logo-text">IRC OS AI</div>
+        <div class="logo-sub">Costruzioni Srl</div>
+      </div>
+    </div>
+    <div class="nav">
+      <div class="nav-section">Overview</div>
+      <div class="nav-item active" onclick="showPage('dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard CEO</div>
+      <div class="nav-item" onclick="showPage('ai')"><i class="ti ti-robot" aria-hidden="true"></i>AI Manager<span class="badge">4</span></div>
+      
+      <div class="nav-section">Operativo</div>
+      <div class="nav-item" onclick="showPage('cantieri')"><i class="ti ti-crane" aria-hidden="true"></i>Cantieri<span class="badge">7</span></div>
+      <div class="nav-item" onclick="showPage('operai')"><i class="ti ti-users" aria-hidden="true"></i>Operai</div>
+      <div class="nav-item" onclick="showPage('calendar')"><i class="ti ti-calendar" aria-hidden="true"></i>Calendario</div>
+      <div class="nav-item" onclick="showPage('meteo')"><i class="ti ti-cloud" aria-hidden="true"></i>Meteo Cantieri</div>
+      
+      <div class="nav-section">Risorse</div>
+      <div class="nav-item" onclick="showPage('magazzino')"><i class="ti ti-package" aria-hidden="true"></i>Magazzino</div>
+      <div class="nav-item" onclick="showPage('mezzi')"><i class="ti ti-truck" aria-hidden="true"></i>Mezzi</div>
+      
+      <div class="nav-section">Finanze</div>
+      <div class="nav-item" onclick="showPage('contabilita')"><i class="ti ti-receipt" aria-hidden="true"></i>Contabilità</div>
+      <div class="nav-item" onclick="showPage('report')"><i class="ti ti-chart-bar" aria-hidden="true"></i>Report</div>
+      
+      <div class="nav-section">Sistema</div>
+      <div class="nav-item" onclick="showPage('notifiche')"><i class="ti ti-bell" aria-hidden="true"></i>Notifiche<span class="badge">8</span></div>
+      <div class="nav-item"><i class="ti ti-settings" aria-hidden="true"></i>Impostazioni</div>
+    </div>
+    <div class="user-area">
+      <div class="user-card">
+        <div class="avatar">MC</div>
+        <div class="user-info">
+          <div class="user-name">Mario Conti</div>
+          <div class="user-role">CEO • Amministratore</div>
+        </div>
+        <i class="ti ti-chevron-right" style="font-size:12px;color:var(--text-muted)" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="page-title">Dashboard CEO</div>
+        <div class="topbar-sub">Lunedì 28 giugno 2026 • Aggiornato 3 min fa</div>
+      </div>
+      <button class="tb-btn"><i class="ti ti-filter" aria-hidden="true"></i>Filtra</button>
+      <button class="tb-btn"><i class="ti ti-download" aria-hidden="true"></i>Esporta</button>
+      <button class="tb-btn accent" onclick="showPage('cantieri')"><i class="ti ti-plus" aria-hidden="true"></i>Nuovo cantiere</button>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD CEO -->
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi accent-border">
+            <div class="kpi-label"><i class="ti ti-crane" aria-hidden="true"></i>Cantieri totali</div>
+            <div class="kpi-val">12</div>
+            <div class="kpi-delta up">↑ +2 questo mese</div>
+          </div>
+          <div class="kpi green-border">
+            <div class="kpi-label"><i class="ti ti-activity" aria-hidden="true"></i>Cantieri attivi</div>
+            <div class="kpi-val">7</div>
+            <div class="kpi-delta up">↑ in regola</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label"><i class="ti ti-check" aria-hidden="true"></i>Completati</div>
+            <div class="kpi-val">5</div>
+            <div class="kpi-delta" style="color:var(--text-muted)">YTD 2026</div>
+          </div>
+          <div class="kpi green-border">
+            <div class="kpi-label"><i class="ti ti-user-check" aria-hidden="true"></i>Operai presenti</div>
+            <div class="kpi-val">34</div>
+            <div class="kpi-delta up">↑ 87% presenza</div>
+          </div>
+          <div class="kpi red-border">
+            <div class="kpi-label"><i class="ti ti-user-x" aria-hidden="true"></i>Operai assenti</div>
+            <div class="kpi-val">5</div>
+            <div class="kpi-delta down">↓ 2 malattia, 3 ferie</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label"><i class="ti ti-clock" aria-hidden="true"></i>Ore lavorate</div>
+            <div class="kpi-val">2.841</div>
+            <div class="kpi-delta up">↑ giugno</div>
+          </div>
+          <div class="kpi yellow-border">
+            <div class="kpi-label"><i class="ti ti-clock-off" aria-hidden="true"></i>Ore perse</div>
+            <div class="kpi-val">143</div>
+            <div class="kpi-delta warn">▲ meteo/fermo</div>
+          </div>
+          <div class="kpi accent-border">
+            <div class="kpi-label"><i class="ti ti-coin" aria-hidden="true"></i>Budget totale</div>
+            <div class="kpi-val">4,2M</div>
+            <div class="kpi-delta" style="color:var(--text-muted)">€ anno</div>
+          </div>
+          <div class="kpi red-border">
+            <div class="kpi-label"><i class="ti ti-trending-up" aria-hidden="true"></i>Costi sostenuti</div>
+            <div class="kpi-val">2,1M</div>
+            <div class="kpi-delta warn">▲ 50% budget</div>
+          </div>
+          <div class="kpi green-border">
+            <div class="kpi-label"><i class="ti ti-report-money" aria-hidden="true"></i>Guadagno reale</div>
+            <div class="kpi-val">890K</div>
+            <div class="kpi-delta up">↑ +12% previsto</div>
+          </div>
+          <div class="kpi green-border">
+            <div class="kpi-label"><i class="ti ti-percentage" aria-hidden="true"></i>Margine %</div>
+            <div class="kpi-val">29,4%</div>
+            <div class="kpi-delta up">↑ obiettivo 27%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label"><i class="ti ti-truck" aria-hidden="true"></i>Mezzi disponibili</div>
+            <div class="kpi-val">9/11</div>
+            <div class="kpi-delta warn">▲ 2 in manutenzione</div>
+          </div>
+        </div>
+
+        <div class="ai-panel">
+          <div class="ai-header">
+            <div class="ai-dot"></div>
+            <div class="ai-title">AI Manager — Suggerimenti in tempo reale</div>
+            <div class="ai-sub" style="margin-left:auto">4 nuovi oggi</div>
+          </div>
+          <div class="ai-suggestion" onclick="showPage('ai')">
+            <div class="ai-icon warn"><i class="ti ti-cloud-rain" aria-hidden="true"></i></div>
+            <div class="ai-text"><strong>Pioggia prevista mercoledì — anticipare getto cemento</strong><p>Cantiere Via Roma: piogge intense mercoledì. Consiglio anticipare il getto di fondazioni a martedì.</p></div>
+            <i class="ti ti-chevron-right" style="font-size:12px;color:#ffffff40;margin-top:2px" aria-hidden="true"></i>
+          </div>
+          <div class="ai-suggestion" onclick="showPage('ai')">
+            <div class="ai-icon alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+            <div class="ai-text"><strong>Cantiere Nord — ritardo 8 giorni rilevato</strong><p>Produttività -18% settimana scorsa. Considerare aggiunta squadra B per recupero.</p></div>
+            <i class="ti ti-chevron-right" style="font-size:12px;color:#ffffff40;margin-top:2px" aria-hidden="true"></i>
+          </div>
+          <div class="ai-suggestion" onclick="showPage('ai')">
+            <div class="ai-icon info"><i class="ti ti-package" aria-hidden="true"></i></div>
+            <div class="ai-text"><strong>Scorte ferro armato sotto soglia minima</strong><p>Magazzino centrale: 2,3t disponibili vs 5t previste per prossime 2 settimane. Ordinare subito.</p></div>
+            <i class="ti ti-chevron-right" style="font-size:12px;color:#ffffff40;margin-top:2px" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Andamento costi vs ricavi <span>Gennaio–Giugno 2026</span></div>
+            <div class="chart-wrap"><canvas id="chartCostiRicavi" role="img" aria-label="Grafico costi e ricavi mensili 2026">Costi mensili: 280,310,290,340,380,350K. Ricavi: 320,380,350,420,460,420K.</canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Avanzamento cantieri attivi <span>% completamento</span></div>
+            <div class="chart-wrap"><canvas id="chartAvanzamento" role="img" aria-label="Avanzamento percentuale dei cantieri attivi">Cantieri con avanzamento variabile dal 15 al 92%.</canvas></div>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <div class="card-title">Cantieri attivi</div>
+            <div class="cantiere-row" onclick="showPage('cantiere-detail')" style="cursor:pointer">
+              <div class="cantiere-dot" style="background:#0ca30c"></div>
+              <div style="flex:1">
+                <div class="cantiere-name">Residenziale Via Roma</div>
+                <div class="cantiere-meta">Cliente: Bianchi SpA</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:78%;background:#0ca30c"></div></div>
+              </div>
+              <div class="status-pill attivo">78%</div>
+            </div>
+            <div class="cantiere-row" onclick="showPage('cantiere-detail')" style="cursor:pointer">
+              <div class="cantiere-dot" style="background:#E8650A"></div>
+              <div style="flex:1">
+                <div class="cantiere-name">Uffici Centro Nord</div>
+                <div class="cantiere-meta">Cliente: Verdi Group</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:45%;background:#E8650A"></div></div>
+              </div>
+              <div class="status-pill fermo">45%</div>
+            </div>
+            <div class="cantiere-row" onclick="showPage('cantiere-detail')" style="cursor:pointer">
+              <div class="cantiere-dot" style="background:#2a78d6"></div>
+              <div style="flex:1">
+                <div class="cantiere-name">Capannone Industriale</div>
+                <div class="cantiere-meta">Cliente: Rossi Srl</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:92%;background:#2a78d6"></div></div>
+              </div>
+              <div class="status-pill completato">92%</div>
+            </div>
+            <div class="cantiere-row" onclick="showPage('cantiere-detail')" style="cursor:pointer">
+              <div class="cantiere-dot" style="background:#fab219"></div>
+              <div style="flex:1">
+                <div class="cantiere-name">Palazzina Ferretti</div>
+                <div class="cantiere-meta">Cliente: Ferretti Mario</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:15%;background:#fab219"></div></div>
+              </div>
+              <div class="status-pill fermo">15%</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Presenze oggi</div>
+            <div class="operaio-row">
+              <div class="op-avatar">GR</div>
+              <div style="flex:1"><div class="op-name">Giovanni Russo</div><div class="op-role">Caposquadra A</div></div>
+              <div class="presence-dot presente"></div>
+            </div>
+            <div class="operaio-row">
+              <div class="op-avatar">SM</div>
+              <div style="flex:1"><div class="op-name">Simone Marini</div><div class="op-role">Muratore</div></div>
+              <div class="presence-dot presente"></div>
+            </div>
+            <div class="operaio-row">
+              <div class="op-avatar">LP</div>
+              <div style="flex:1"><div class="op-name">Luca Pietri</div><div class="op-role">Elettricista</div></div>
+              <div class="presence-dot assente"></div>
+            </div>
+            <div class="operaio-row">
+              <div class="op-avatar">AF</div>
+              <div style="flex:1"><div class="op-name">Antonio Ferrari</div><div class="op-role">Gruista</div></div>
+              <div class="presence-dot presente"></div>
+            </div>
+            <div class="operaio-row">
+              <div class="op-avatar">MB</div>
+              <div style="flex:1"><div class="op-name">Marco Bellini</div><div class="op-role">Carpentiere</div></div>
+              <div class="presence-dot assente"></div>
+            </div>
+            <div style="margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border);font-size:11px;color:var(--text-muted)">34 presenti · 5 assenti · 39 totali</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Scadenze importanti</div>
+            <div class="timeline-item">
+              <div class="tl-dot" style="background:#d03b3b"></div>
+              <div class="tl-text"><strong style="font-size:12px">Visita medica — Russo G.</strong><div class="tl-time">30 giugno 2026 · URGENTE</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot" style="background:#fab219"></div>
+              <div class="tl-text"><strong style="font-size:12px">Revisione autogrù Liebherr</strong><div class="tl-time">5 luglio 2026</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot" style="background:#fab219"></div>
+              <div class="tl-text"><strong style="font-size:12px">Scadenza fattura #2024-089</strong><div class="tl-time">8 luglio 2026 · €28.400</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot" style="background:#2a78d6"></div>
+              <div class="tl-text"><strong style="font-size:12px">SAL Cantiere Via Roma</strong><div class="tl-time">15 luglio 2026</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot" style="background:#E8650A"></div>
+              <div class="tl-text"><strong style="font-size:12px">Fine cantiere Capannone</strong><div class="tl-time">20 luglio 2026</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot" style="background:#0ca30c"></div>
+              <div class="tl-text"><strong style="font-size:12px">Attestato ponteggio — 3 operai</strong><div class="tl-time">31 luglio 2026</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Produttività operai <span>ore lavorate / settimana</span></div>
+            <div class="chart-wrap"><canvas id="chartProduttivita" role="img" aria-label="Produttività operai per settimana">Andamento produttività settimanale operai.</canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Distribuzione costi <span>per categoria</span></div>
+            <div style="position:relative;width:100%;height:180px"><canvas id="chartCosti" role="img" aria-label="Distribuzione costi per categoria">Manodopera 45%, Materiali 30%, Mezzi 15%, Subappalti 10%.</canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI MANAGER -->
+      <div class="page" id="page-ai">
+        <div style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <div style="width:36px;height:36px;border-radius:10px;background:#E8650A;display:flex;align-items:center;justify-content:center"><i class="ti ti-robot" style="color:#fff;font-size:18px" aria-hidden="true"></i></div>
+            <div><div style="font-size:16px;font-weight:500">AI Manager</div><div style="font-size:12px;color:var(--text-muted)">Analisi continua · aggiornato 3 min fa</div></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="kpi accent-border"><div class="kpi-label">Cantieri analizzati</div><div class="kpi-val">7</div><div class="kpi-delta up">Tutti in tempo reale</div></div>
+          <div class="kpi yellow-border"><div class="kpi-label">Alerti attivi</div><div class="kpi-val">4</div><div class="kpi-delta warn">2 urgenti</div></div>
+          <div class="kpi green-border"><div class="kpi-label">Suggerimenti accolti</div><div class="kpi-val">89%</div><div class="kpi-delta up">Ultimi 30 gg</div></div>
+          <div class="kpi green-border"><div class="kpi-label">Risparmio stimato</div><div class="kpi-val">€42K</div><div class="kpi-delta up">↑ da suggerimenti AI</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <div class="card-title">Suggerimenti attivi</div>
+            <div class="card" style="padding:0;overflow:hidden">
+              <div style="padding:12px 16px;border-bottom:0.5px solid var(--border);display:flex;gap:12px;align-items:flex-start">
+                <div style="width:36px;height:36px;border-radius:8px;background:#fab21920;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-cloud-rain" style="color:#fab219;font-size:18px" aria-hidden="true"></i></div>
+                <div style="flex:1"><strong style="font-size:13px;font-weight:500">Anticipare getto cemento — Via Roma</strong><p style="font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.4">Meteo prevede 28mm pioggia mercoledì. Finestra ideale: martedì 7:00–13:00. Squadra A disponibile. Temperatura ottimale 22°C.</p><div style="margin-top:8px;display:flex;gap:6px"><button class="tb-btn" style="font-size:11px;padding:4px 10px" onclick="sendPrompt('Pianifica l\'anticipo del getto cemento per il cantiere Via Roma martedì mattina')">Pianifica ↗</button><button class="tb-btn" style="font-size:11px;padding:4px 10px">Ignora</button></div></div>
+                <div style="font-size:10px;color:#fab219;background:#fab21915;padding:2px 8px;border-radius:10px;white-space:nowrap">URGENTE</div>
+              </div>
+              <div style="padding:12px 16px;border-bottom:0.5px solid var(--border);display:flex;gap:12px;align-items:flex-start">
+                <div style="width:36px;height:36px;border-radius:8px;background:#d03b3b20;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-alert-triangle" style="color:#d03b3b;font-size:18px" aria-hidden="true"></i></div>
+                <div style="flex:1"><strong style="font-size:13px;font-weight:500">Ritardo Cantiere Nord — aggiungere risorse</strong><p style="font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.4">Analisi produttività: -18% vs piano. Ritardo stimato 8 giorni. Trasferire 3 operai da Capannone (avanzato al 92%) può recuperare 5 giorni.</p><div style="margin-top:8px;display:flex;gap:6px"><button class="tb-btn" style="font-size:11px;padding:4px 10px" onclick="sendPrompt('Mostrami il dettaglio del ritardo Cantiere Nord e suggerisci come ottimizzare le squadre')">Analizza ↗</button><button class="tb-btn" style="font-size:11px;padding:4px 10px">Ignora</button></div></div>
+                <div style="font-size:10px;color:#d03b3b;background:#d03b3b15;padding:2px 8px;border-radius:10px;white-space:nowrap">URGENTE</div>
+              </div>
+              <div style="padding:12px 16px;border-bottom:0.5px solid var(--border);display:flex;gap:12px;align-items:flex-start">
+                <div style="width:36px;height:36px;border-radius:8px;background:#2a78d620;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-package" style="color:#2a78d6;font-size:18px" aria-hidden="true"></i></div>
+                <div style="flex:1"><strong style="font-size:13px;font-weight:500">Riordino ferro armato FeB450S</strong><p style="font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.4">Scorta attuale: 2,3t. Fabbisogno prossime 2 settimane: 5t. Fornitore Metalfer ha disponibilità. Prezzo: €1.240/t. Tempi consegna: 3gg.</p><div style="margin-top:8px;display:flex;gap:6px"><button class="tb-btn" style="font-size:11px;padding:4px 10px" onclick="sendPrompt('Genera ordine d\'acquisto ferro armato FeB450S da Metalfer per 3 tonnellate')">Ordina ↗</button></div></div>
+                <div style="font-size:10px;color:#2a78d6;background:#2a78d615;padding:2px 8px;border-radius:10px;white-space:nowrap">MEDIO</div>
+              </div>
+              <div style="padding:12px 16px;display:flex;gap:12px;align-items:flex-start">
+                <div style="width:36px;height:36px;border-radius:8px;background:#0ca30c20;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-trending-up" style="color:#0ca30c;font-size:18px" aria-hidden="true"></i></div>
+                <div style="flex:1"><strong style="font-size:13px;font-weight:500">Ottimizzazione turni — risparmio €4.200</strong><p style="font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.4">Riorganizzando i turni notturni del Capannone si possono ridurre 3 straordinari/settimana. Risparmio stimato €4.200 mese.</p><div style="margin-top:8px;display:flex;gap:6px"><button class="tb-btn" style="font-size:11px;padding:4px 10px" onclick="sendPrompt('Mostrami la proposta di ottimizzazione turni per il Capannone Industriale')">Vedi piano ↗</button></div></div>
+                <div style="font-size:10px;color:#0ca30c;background:#0ca30c15;padding:2px 8px;border-radius:10px;white-space:nowrap">OTTIMIZZ.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card-title">Chat con AI Manager</div>
+            <div class="card" style="display:flex;flex-direction:column;gap:0;padding:0">
+              <div style="padding:16px;flex:1;min-height:300px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px" id="ai-chat">
+                <div style="display:flex;gap:8px;align-items:flex-start">
+                  <div style="width:24px;height:24px;border-radius:6px;background:#E8650A;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-robot" style="color:#fff;font-size:12px" aria-hidden="true"></i></div>
+                  <div style="background:var(--surface-0);border-radius:0 8px 8px 8px;padding:8px 12px;font-size:12px;line-height:1.5;max-width:85%">Ciao Mario! Ho analizzato tutti i cantieri. Oggi ci sono <strong>4 situazioni</strong> da valutare, 2 urgenti. Vuoi che ti prepari un briefing completo?</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-start;flex-direction:row-reverse">
+                  <div style="width:24px;height:24px;border-radius:50%;background:#2a78d6;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;flex-shrink:0">MC</div>
+                  <div style="background:#E8650A;border-radius:8px 0 8px 8px;padding:8px 12px;font-size:12px;line-height:1.5;max-width:85%;color:#fff">Sì, dammi il report cantieri in ritardo</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-start">
+                  <div style="width:24px;height:24px;border-radius:6px;background:#E8650A;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-robot" style="color:#fff;font-size:12px" aria-hidden="true"></i></div>
+                  <div style="background:var(--surface-0);border-radius:0 8px 8px 8px;padding:8px 12px;font-size:12px;line-height:1.5;max-width:85%">Ho rilevato <strong>1 cantiere in ritardo</strong>:<br>• <strong>Uffici Centro Nord</strong>: -8 giorni (produttività -18%)<br><br>Gli altri 6 sono nei tempi. Consiglio di spostare 3 operai dal Capannone (92%) verso Nord. Vuoi che pianifichi il trasferimento?</div>
+                </div>
+              </div>
+              <div style="padding:10px 12px;border-top:0.5px solid var(--border);display:flex;gap:8px">
+                <input type="text" id="ai-input" placeholder="Chiedi all'AI Manager..." style="flex:1;font-size:12px" onkeydown="if(event.key==='Enter')sendAI()">
+                <button class="tb-btn accent" onclick="sendAI()" style="padding:6px 12px;font-size:12px"><i class="ti ti-send" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANTIERI -->
+      <div class="page" id="page-cantieri">
+        <div class="tabs">
+          <div class="tab active">Tutti (12)</div>
+          <div class="tab">Attivi (7)</div>
+          <div class="tab">In attesa (2)</div>
+          <div class="tab">Completati (5)</div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+          <div class="kpi accent-border"><div class="kpi-label">Valore totale portfolio</div><div class="kpi-val">€ 8,4M</div></div>
+          <div class="kpi green-border"><div class="kpi-label">Avanzamento medio</div><div class="kpi-val">58%</div><div class="kpi-delta up">In linea col piano</div></div>
+          <div class="kpi yellow-border"><div class="kpi-label">Scostamento budget</div><div class="kpi-val">+3,2%</div><div class="kpi-delta warn">Monitorare</div></div>
+          <div class="kpi red-border"><div class="kpi-label">Cantieri in ritardo</div><div class="kpi-val">1</div><div class="kpi-delta down">Uffici Centro Nord</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+            <thead>
+              <tr style="background:var(--surface-0)">
+                <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:200px">Cantiere</th>
+                <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500">Cliente</th>
+                <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:90px">Stato</th>
+                <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:120px">Avanzamento</th>
+                <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:100px">Budget</th>
+                <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:90px">Margine</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top:0.5px solid var(--border);cursor:pointer" onclick="showPage('cantiere-detail')">
+                <td style="padding:12px 16px"><div style="font-size:13px;font-weight:500">Residenziale Via Roma</div><div style="font-size:11px;color:var(--text-muted)">Milano · fin. 20 ott</div></td>
+                <td style="padding:12px 16px;font-size:13px">Bianchi SpA</td>
+                <td style="padding:12px 16px"><span class="status-pill attivo">Attivo</span></td>
+                <td style="padding:12px 16px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:4px;background:var(--surface-0);border-radius:2px"><div style="width:78%;height:100%;background:#0ca30c;border-radius:2px"></div></div><span style="font-size:11px;color:var(--text-muted)">78%</span></div></td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px">€1,2M</td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px;color:#0ca30c">31%</td>
+              </tr>
+              <tr style="border-top:0.5px solid var(--border);cursor:pointer;background:#fff3e820" onclick="showPage('cantiere-detail')">
+                <td style="padding:12px 16px"><div style="font-size:13px;font-weight:500">Uffici Centro Nord</div><div style="font-size:11px;color:#d03b3b">⚠ Ritardo 8 giorni</div></td>
+                <td style="padding:12px 16px;font-size:13px">Verdi Group</td>
+                <td style="padding:12px 16px"><span class="status-pill fermo">Ritardo</span></td>
+                <td style="padding:12px 16px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:4px;background:var(--surface-0);border-radius:2px"><div style="width:45%;height:100%;background:#fab219;border-radius:2px"></div></div><span style="font-size:11px;color:var(--text-muted)">45%</span></div></td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px">€880K</td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px;color:#fab219">24%</td>
+              </tr>
+              <tr style="border-top:0.5px solid var(--border);cursor:pointer" onclick="showPage('cantiere-detail')">
+                <td style="padding:12px 16px"><div style="font-size:13px;font-weight:500">Capannone Industriale</div><div style="font-size:11px;color:var(--text-muted)">Sesto S.G. · fin. 20 lug</div></td>
+                <td style="padding:12px 16px;font-size:13px">Rossi Srl</td>
+                <td style="padding:12px 16px"><span class="status-pill completato">Quasi finito</span></td>
+                <td style="padding:12px 16px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:4px;background:var(--surface-0);border-radius:2px"><div style="width:92%;height:100%;background:#2a78d6;border-radius:2px"></div></div><span style="font-size:11px;color:var(--text-muted)">92%</span></div></td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px">€2,1M</td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px;color:#0ca30c">34%</td>
+              </tr>
+              <tr style="border-top:0.5px solid var(--border);cursor:pointer" onclick="showPage('cantiere-detail')">
+                <td style="padding:12px 16px"><div style="font-size:13px;font-weight:500">Palazzina Ferretti</div><div style="font-size:11px;color:var(--text-muted)">Monza · fin. dic 2026</div></td>
+                <td style="padding:12px 16px;font-size:13px">Ferretti M.</td>
+                <td style="padding:12px 16px"><span class="status-pill fermo">Avvio</span></td>
+                <td style="padding:12px 16px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:4px;background:var(--surface-0);border-radius:2px"><div style="width:15%;height:100%;background:#fab219;border-radius:2px"></div></div><span style="font-size:11px;color:var(--text-muted)">15%</span></div></td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px">€640K</td>
+                <td style="padding:12px 16px;text-align:right;font-size:13px;color:var(--text-muted)">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CANTIERE DETAIL -->
+      <div class="page cantiere-detail" id="page-cantiere-detail">
+        <div class="detail-header">
+          <div>
+            <button class="tb-btn" onclick="showPage('cantieri')" style="margin-bottom:8px;font-size:12px"><i class="ti ti-arrow-left" aria-hidden="true"></i>Cantieri</button>
+            <div class="detail-title">Residenziale Via Roma</div>
+            <div class="detail-sub">Cliente: Bianchi SpA · Milano, Via Roma 14 · Squadra A+B</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <span class="status-pill attivo" style="font-size:12px;padding:4px 12px">Attivo</span>
+            <button class="tb-btn accent"><i class="ti ti-edit" aria-hidden="true"></i>Modifica</button>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><label>Data inizio</label><div class="val">15 gen 2026</div></div>
+          <div class="stat-box"><label>Data fine prevista</label><div class="val">20 ott 2026</div></div>
+          <div class="stat-box"><label>Avanzamento</label><div class="val" style="color:#0ca30c">78%</div></div>
+          <div class="stat-box"><label>Budget previsto</label><div class="val">€ 1.200.000</div></div>
+          <div class="stat-box"><label>Costo reale</label><div class="val">€ 834.000</div></div>
+          <div class="stat-box"><label>Utile previsto</label><div class="val">€ 372.000</div></div>
+          <div class="stat-box"><label>Margine</label><div class="val" style="color:#0ca30c">31%</div></div>
+        </div>
+        <div class="tabs">
+          <div class="tab active">Riepilogo</div>
+          <div class="tab">Diario lavori</div>
+          <div class="tab">Squadra</div>
+          <div class="tab">Documenti</div>
+          <div class="tab">Drone & Foto</div>
+          <div class="tab">Meteo</div>
+        </div>
+        <div class="two-col" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-title">Meteo cantiere <span>Prossimi 5 giorni</span></div>
+            <div class="meteo-row">
+              <div class="meteo-day"><div class="day">LUN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">28°C</div></div>
+              <div class="meteo-day"><div class="day">MAR</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">26°C</div></div>
+              <div class="meteo-day"><div class="day">MER</div><div class="icon" style="color:#2a78d6"><i class="ti ti-cloud-rain" aria-hidden="true"></i></div><div class="temp">18°C</div></div>
+              <div class="meteo-day"><div class="day">GIO</div><div class="icon" style="color:#888"><i class="ti ti-cloud" aria-hidden="true"></i></div><div class="temp">22°C</div></div>
+              <div class="meteo-day"><div class="day">VEN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">25°C</div></div>
+            </div>
+            <div style="background:#fab21915;border:0.5px solid #fab21940;border-radius:8px;padding:8px 10px;font-size:12px;color:#633806;display:flex;gap:6px">
+              <i class="ti ti-alert-triangle" style="color:#fab219;flex-shrink:0" aria-hidden="true"></i>
+              AI: Pioggia mercoledì — consiglio anticipare il getto di sabato a martedì
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Diario lavori recente</div>
+            <div class="diario-item">
+              <div class="diario-date">27 giugno 2026 · Resp: G. Russo</div>
+              <div class="diario-text">Completata posa soletta 3° piano lato nord. Getto calcestruzzo C25/30. Condizioni meteo ottimali. 12 operai presenti.</div>
+            </div>
+            <div class="diario-item">
+              <div class="diario-date">26 giugno 2026 · Resp: G. Russo</div>
+              <div class="diario-text">Installazione casserature piano 3. Consegna materiali Cemento Rossi: 18t. Tutto regolare.</div>
+            </div>
+            <div class="diario-item">
+              <div class="diario-date">25 giugno 2026 · Resp: A. Ferrari</div>
+              <div class="diario-text">Lavori sospesi ore 14:30 per vento forte (68km/h). Messa in sicurezza ponteggi. Ripresa prevista domani.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPERAI -->
+      <div class="page" id="page-operai">
+        <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">
+          <div class="kpi accent-border"><div class="kpi-label">Totale dipendenti</div><div class="kpi-val">39</div></div>
+          <div class="kpi green-border"><div class="kpi-label">Presenti oggi</div><div class="kpi-val">34</div><div class="kpi-delta up">87,2%</div></div>
+          <div class="kpi red-border"><div class="kpi-label">Assenti oggi</div><div class="kpi-val">5</div></div>
+          <div class="kpi"><div class="kpi-label">Ore lavorate / mese</div><div class="kpi-val">2.841</div></div>
+          <div class="kpi yellow-border"><div class="kpi-label">Scadenze DPI/cert.</div><div class="kpi-val">3</div><div class="kpi-delta warn">In scadenza</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+            <thead><tr style="background:var(--surface-0)">
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:180px">Operaio</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:100px">Ruolo</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Stato</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500">Cantiere</th>
+              <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Ore/mese</th>
+              <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Produttività</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px"><div style="display:flex;align-items:center;gap:8px"><div class="op-avatar">GR</div><div><div style="font-size:13px;font-weight:500">Giovanni Russo</div></div></div></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Caposquadra</td><td style="padding:10px 16px"><span class="status-pill attivo">Presente</span></td><td style="padding:10px 16px;font-size:12px">Via Roma</td><td style="padding:10px 16px;text-align:right;font-size:13px">172</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:#0ca30c">96%</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px"><div style="display:flex;align-items:center;gap:8px"><div class="op-avatar">SM</div><div><div style="font-size:13px;font-weight:500">Simone Marini</div></div></div></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Muratore</td><td style="padding:10px 16px"><span class="status-pill attivo">Presente</span></td><td style="padding:10px 16px;font-size:12px">Centro Nord</td><td style="padding:10px 16px;text-align:right;font-size:13px">168</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:#0ca30c">91%</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px"><div style="display:flex;align-items:center;gap:8px"><div class="op-avatar">LP</div><div><div style="font-size:13px;font-weight:500">Luca Pietri</div></div></div></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Elettricista</td><td style="padding:10px 16px"><span class="status-pill fermo">Malattia</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">—</td><td style="padding:10px 16px;text-align:right;font-size:13px">140</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:#fab219">78%</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px"><div style="display:flex;align-items:center;gap:8px"><div class="op-avatar">AF</div><div><div style="font-size:13px;font-weight:500">Antonio Ferrari</div></div></div></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Gruista</td><td style="padding:10px 16px"><span class="status-pill attivo">Presente</span></td><td style="padding:10px 16px;font-size:12px">Capannone</td><td style="padding:10px 16px;text-align:right;font-size:13px">176</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:#0ca30c">94%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NOTIFICHE -->
+      <div class="page" id="page-notifiche">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div style="font-size:14px;font-weight:500">Notifiche <span style="font-size:12px;color:var(--text-muted);font-weight:400">— 8 non lette</span></div>
+          <button class="tb-btn" style="font-size:12px">Segna tutte come lette</button>
+        </div>
+        <div class="card">
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#fab21920"><i class="ti ti-cloud-rain" style="color:#fab219;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Allerta meteo — Via Roma mercoledì</strong><span>Piogge intense previste. AI consiglia anticipo getto cemento · 5 min fa</span></div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#d03b3b20"><i class="ti ti-alert-triangle" style="color:#d03b3b;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Ritardo rilevato — Uffici Centro Nord</strong><span>Avanzamento -18% vs piano. Azione richiesta · 1 ora fa</span></div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#2a78d620"><i class="ti ti-package" style="color:#2a78d6;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Scorta ferro armato sotto soglia</strong><span>Magazzino: 2,3t disponibili. Scorta minima: 4t · 2 ore fa</span></div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#fab21920"><i class="ti ti-stethoscope" style="color:#fab219;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Visita medica in scadenza — G. Russo</strong><span>Scade il 30 giugno 2026. Prenotare urgentemente · 3 ore fa</span></div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#E8650A20"><i class="ti ti-receipt" style="color:#E8650A;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Fattura #2024-089 in scadenza</strong><span>€ 28.400 · scadenza 8 luglio 2026 · ieri</span></div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#0ca30c20"><i class="ti ti-check" style="color:#0ca30c;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>SAL approvato — Capannone Industriale</strong><span>Cliente Rossi Srl ha approvato SAL n.4 di €320.000 · ieri</span></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#2a78d620"><i class="ti ti-truck" style="color:#2a78d6;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Consegna materiali prevista domani</strong><span>Cemento Rossi: 20t calcestruzzo · arrivo ore 7:00 · 2 gg fa</span></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:#0ca30c20"><i class="ti ti-calendar-check" style="color:#0ca30c;font-size:16px" aria-hidden="true"></i></div>
+            <div class="notif-text"><strong>Ferie approvate — M. Bellini</strong><span>14–28 luglio 2026 approvate · 3 gg fa</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METEO -->
+      <div class="page" id="page-meteo">
+        <div class="three-col">
+          <div class="card">
+            <div class="card-title">Via Roma — Milano</div>
+            <div class="meteo-row">
+              <div class="meteo-day"><div class="day">LUN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">28°C</div></div>
+              <div class="meteo-day"><div class="day">MAR</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">26°C</div></div>
+              <div class="meteo-day"><div class="day">MER</div><div class="icon" style="color:#2a78d6"><i class="ti ti-cloud-rain" aria-hidden="true"></i></div><div class="temp">18°C</div></div>
+              <div class="meteo-day"><div class="day">GIO</div><div class="icon" style="color:#888"><i class="ti ti-cloud" aria-hidden="true"></i></div><div class="temp">22°C</div></div>
+              <div class="meteo-day"><div class="day">VEN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">25°C</div></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);border-top:0.5px solid var(--border);padding-top:8px;margin-top:4px">Umidità 62% · Vento 12 km/h · UV 7</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Centro Nord — Sesto S.G.</div>
+            <div class="meteo-row">
+              <div class="meteo-day"><div class="day">LUN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">27°C</div></div>
+              <div class="meteo-day"><div class="day">MAR</div><div class="icon" style="color:#888"><i class="ti ti-cloud" aria-hidden="true"></i></div><div class="temp">24°C</div></div>
+              <div class="meteo-day"><div class="day">MER</div><div class="icon" style="color:#2a78d6"><i class="ti ti-cloud-rain" aria-hidden="true"></i></div><div class="temp">17°C</div></div>
+              <div class="meteo-day"><div class="day">GIO</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">23°C</div></div>
+              <div class="meteo-day"><div class="day">VEN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">26°C</div></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);border-top:0.5px solid var(--border);padding-top:8px;margin-top:4px">Umidità 58% · Vento 8 km/h · UV 6</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Palazzina Ferretti — Monza</div>
+            <div class="meteo-row">
+              <div class="meteo-day"><div class="day">LUN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">29°C</div></div>
+              <div class="meteo-day"><div class="day">MAR</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">27°C</div></div>
+              <div class="meteo-day"><div class="day">MER</div><div class="icon" style="color:#888"><i class="ti ti-cloud" aria-hidden="true"></i></div><div class="temp">20°C</div></div>
+              <div class="meteo-day"><div class="day">GIO</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">24°C</div></div>
+              <div class="meteo-day"><div class="day">VEN</div><div class="icon"><i class="ti ti-sun" aria-hidden="true"></i></div><div class="temp">27°C</div></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);border-top:0.5px solid var(--border);padding-top:8px;margin-top:4px">Umidità 55% · Vento 6 km/h · UV 8</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Impatto meteo sui cantieri <span>Analisi AI</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div style="flex:1;min-width:200px;background:#fab21915;border:0.5px solid #fab21940;border-radius:8px;padding:12px">
+              <div style="font-size:12px;font-weight:500;color:#633806;margin-bottom:4px"><i class="ti ti-cloud-rain" aria-hidden="true"></i> Mercoledì — allerta pioggia</div>
+              <div style="font-size:12px;color:#854F0B">3 cantieri coinvolti. Stimato 8 ore lavoro perse. Costo: ~€2.400. Consiglio anticipare attività critiche a martedì.</div>
+            </div>
+            <div style="flex:1;min-width:200px;background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:8px;padding:12px">
+              <div style="font-size:12px;font-weight:500;color:#3B6D11;margin-bottom:4px"><i class="ti ti-sun" aria-hidden="true"></i> Weekend — condizioni ideali</div>
+              <div style="font-size:12px;color:#27500A">Sabato e domenica: condizioni ottimali per lavori in quota. Considerare turni straordinari per recupero ritardi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAGAZZINO -->
+      <div class="page" id="page-magazzino">
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="kpi accent-border"><div class="kpi-label">Articoli a magazzino</div><div class="kpi-val">247</div></div>
+          <div class="kpi red-border"><div class="kpi-label">Sotto scorta minima</div><div class="kpi-val">3</div><div class="kpi-delta down">Riordino urgente</div></div>
+          <div class="kpi"><div class="kpi-label">Valore magazzino</div><div class="kpi-val">€ 184K</div></div>
+          <div class="kpi green-border"><div class="kpi-label">Ordini in corso</div><div class="kpi-val">5</div><div class="kpi-delta up">2 in arrivo oggi</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+            <thead><tr style="background:var(--surface-0)">
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500">Materiale</th>
+              <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Disponibile</th>
+              <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Min. scorta</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Stato</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500">Fornitore</th>
+              <th style="padding:10px 16px;text-align:right;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Costo/u</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-top:0.5px solid var(--border);background:#d03b3b08"><td style="padding:10px 16px;font-size:13px;font-weight:500">Ferro armato FeB450S</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:#d03b3b">2,3t</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:var(--text-muted)">4t</td><td style="padding:10px 16px"><span class="status-pill" style="background:#d03b3b20;color:#d03b3b">Esaurito</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Metalfer Srl</td><td style="padding:10px 16px;text-align:right;font-size:13px">€1.240/t</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px;font-size:13px;font-weight:500">Calcestruzzo C25/30</td><td style="padding:10px 16px;text-align:right;font-size:13px">24m³</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:var(--text-muted)">10m³</td><td style="padding:10px 16px"><span class="status-pill attivo">OK</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Cemento Rossi</td><td style="padding:10px 16px;text-align:right;font-size:13px">€98/m³</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px;font-size:13px;font-weight:500">Mattoni forati 25x12</td><td style="padding:10px 16px;text-align:right;font-size:13px">4.200</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:var(--text-muted)">2.000</td><td style="padding:10px 16px"><span class="status-pill attivo">OK</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Laterizi Nord</td><td style="padding:10px 16px;text-align:right;font-size:13px">€0,42</td></tr>
+              <tr style="border-top:0.5px solid var(--border);background:#fab21908"><td style="padding:10px 16px;font-size:13px;font-weight:500">Malta cementizia M10</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:#fab219">180kg</td><td style="padding:10px 16px;text-align:right;font-size:13px;color:var(--text-muted)">500kg</td><td style="padding:10px 16px"><span class="status-pill fermo">Basso</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Edil Supply</td><td style="padding:10px 16px;text-align:right;font-size:13px">€0,68/kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MEZZI -->
+      <div class="page" id="page-mezzi">
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="kpi accent-border"><div class="kpi-label">Mezzi totali</div><div class="kpi-val">11</div></div>
+          <div class="kpi green-border"><div class="kpi-label">Disponibili</div><div class="kpi-val">9</div><div class="kpi-delta up">82% flotta</div></div>
+          <div class="kpi red-border"><div class="kpi-label">In manutenzione</div><div class="kpi-val">2</div></div>
+          <div class="kpi yellow-border"><div class="kpi-label">Scadenze revisioni</div><div class="kpi-val">1</div><div class="kpi-delta warn">Entro 7 giorni</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+            <thead><tr style="background:var(--surface-0)">
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500">Mezzo</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:80px">Stato</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500">Assegnato a</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:110px">Prossima revisione</th>
+              <th style="padding:10px 16px;text-align:left;font-size:11px;color:var(--text-muted);font-weight:500;width:110px">Assicurazione</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px;font-size:13px;font-weight:500">Autogrù Liebherr LTM 1050</td><td style="padding:10px 16px"><span class="status-pill attivo">Operativo</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Via Roma</td><td style="padding:10px 16px;font-size:12px;color:#fab219">05/07/2026 ⚠</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">31/12/2026</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px;font-size:13px;font-weight:500">Escavatore Volvo EC220</td><td style="padding:10px 16px"><span class="status-pill attivo">Operativo</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Capannone</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">15/09/2026</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">31/12/2026</td></tr>
+              <tr style="border-top:0.5px solid var(--border);background:#d03b3b08"><td style="padding:10px 16px;font-size:13px;font-weight:500">Dumper Caterpillar 725</td><td style="padding:10px 16px"><span class="status-pill fermo">Manutenz.</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Officina — rientro lun</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">01/10/2026</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">31/12/2026</td></tr>
+              <tr style="border-top:0.5px solid var(--border)"><td style="padding:10px 16px;font-size:13px;font-weight:500">Furgone Fiat Ducato ·MI482EF</td><td style="padding:10px 16px"><span class="status-pill attivo">Operativo</span></td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">Centro Nord</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">20/11/2026</td><td style="padding:10px 16px;font-size:12px;color:var(--text-muted)">31/12/2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONTABILITA -->
+      <div class="page" id="page-contabilita">
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="kpi green-border"><div class="kpi-label">Fatturato YTD</div><div class="kpi-val">€3,1M</div><div class="kpi-delta up">↑ +14% vs 2025</div></div>
+          <div class="kpi accent-border"><div class="kpi-label">Da incassare</div><div class="kpi-val">€ 312K</div></div>
+          <div class="kpi red-border"><div class="kpi-label">Da pagare</div><div class="kpi-val">€ 188K</div></div>
+          <div class="kpi yellow-border"><div class="kpi-label">Scadenze prossime</div><div class="kpi-val">3</div><div class="kpi-delta warn">Entro 15 giorni</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Ultime fatture emesse</div>
+            <div class="cantiere-row"><div style="flex:1"><div class="cantiere-name">#2026-048 — Bianchi SpA</div><div class="cantiere-meta">SAL 3 · Residenziale Via Roma</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:500">€ 180.000</div><div style="font-size:11px;color:#0ca30c">Pagata</div></div></div>
+            <div class="cantiere-row"><div style="flex:1"><div class="cantiere-name">#2026-049 — Rossi Srl</div><div class="cantiere-meta">SAL 4 · Capannone Industriale</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:500">€ 320.000</div><div style="font-size:11px;color:#0ca30c">Pagata</div></div></div>
+            <div class="cantiere-row"><div style="flex:1"><div class="cantiere-name">#2026-050 — Verdi Group</div><div class="cantiere-meta">SAL 1 · Uffici Centro Nord</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:500">€ 95.000</div><div style="font-size:11px;color:#fab219">Attesa</div></div></div>
+            <div class="cantiere-row"><div style="flex:1"><div class="cantiere-name">#2026-051 — Ferretti M.</div><div class="cantiere-meta">Acconto 20% · Palazzina</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:500">€ 128.000</div><div style="font-size:11px;color:#d03b3b">Scaduta ⚠</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Andamento flusso di cassa <span>2026</span></div>
+            <div style="position:relative;width:100%;height:180px"><canvas id="chartCassa" role="img" aria-label="Flusso di cassa mensile 2026">Entrate e uscite mensili 2026.</canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div class="page" id="page-report">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Rendimento per cantiere <span>Margine %</span></div>
+            <div style="position:relative;width:100%;height:220px"><canvas id="chartRendimento" role="img" aria-label="Margine percentuale per cantiere">Margine per cantiere attivo.</canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Utilizzo mezzi <span>ore/settimana</span></div>
+            <div style="position:relative;width:100%;height:220px"><canvas id="chartMezzi" role="img" aria-label="Utilizzo mezzi per settimana">Utilizzo settimanale dei mezzi principali.</canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Confronto ore lavorate <span>Mesi 2026 vs 2025</span></div>
+          <div style="position:relative;width:100%;height:200px"><canvas id="chartConfronto" role="img" aria-label="Confronto ore lavorate 2026 vs 2025">Confronto mensile ore lavorate.</canvas></div>
+        </div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="page" id="page-calendar">
+        <div class="card">
+          <div class="card-title" style="font-size:15px">Luglio 2026</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Lun</div>
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Mar</div>
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Mer</div>
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Gio</div>
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Ven</div>
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Sab</div>
+            <div style="font-size:11px;color:var(--text-muted);padding:4px">Dom</div>
+            <div></div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer" class="">1</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">2</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">3</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">4</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">5</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">6</div>
+            <div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">7</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">8</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">9</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">10</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">11</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">12</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">13</div>
+            <div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">14</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">15</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;background:#2a78d620">16</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">17</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">18</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">19</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;background:#E8650A20;color:#E8650A;font-weight:500">20</div>
+            <div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">21</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">22</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">23</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">24</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">25</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">26</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text-muted)">27</div>
+            <div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">28</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">29</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">30</div><div style="padding:6px;font-size:12px;border-radius:6px;cursor:pointer">31</div>
+          </div>
+          <div style="margin-top:16px;border-top:0.5px solid var(--border);padding-top:12px">
+            <div style="font-size:12px;font-weight:500;margin-bottom:8px;color:var(--text-muted)">EVENTI LUGLIO</div>
+            <div class="timeline-item"><div class="tl-dot" style="background:#fab219"></div><div class="tl-text"><strong style="font-size:12px">5 lug — Revisione autogrù Liebherr</strong><div class="tl-time">⚠ Scadenza urgente</div></div></div>
+            <div class="timeline-item"><div class="tl-dot" style="background:#2a78d6"></div><div class="tl-text"><strong style="font-size:12px">15 lug — SAL Cantiere Via Roma</strong><div class="tl-time">Appuntamento con Bianchi SpA</div></div></div>
+            <div class="timeline-item"><div class="tl-dot" style="background:#E8650A"></div><div class="tl-text"><strong style="font-size:12px">20 lug — Fine cantiere Capannone</strong><div class="tl-time">Consegna lavori · Rossi Srl</div></div></div>
+            <div class="timeline-item"><div class="tl-dot" style="background:#0ca30c"></div><div class="tl-text"><strong style="font-size:12px">14–28 lug — Ferie Bellini Marco</strong><div class="tl-time">Approvate</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+id);
+  if(el){el.classList.add('active')}
+  const titles={'dashboard':'Dashboard CEO','ai':'AI Manager','cantieri':'Gestione Cantieri','cantiere-detail':'Cantiere — Via Roma','operai':'Gestione Operai','calendar':'Calendario Intelligente','meteo':'Meteo Cantieri','magazzino':'Magazzino','mezzi':'Gestione Mezzi','contabilita':'Contabilità','report':'Report & Analisi','notifiche':'Notifiche'};
+  document.getElementById('page-title').textContent=titles[id]||id;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(id==='dashboard')initCharts();
+  if(id==='contabilita')setTimeout(initContCharts,100);
+  if(id==='report')setTimeout(initReportCharts,100);
+}
+function initCharts(){
+  if(window._chartsInit)return;window._chartsInit=true;
+  const months=['Gen','Feb','Mar','Apr','Mag','Giu'];
+  new Chart(document.getElementById('chartCostiRicavi'),{type:'bar',data:{labels:months,datasets:[{label:'Costi',data:[280,310,290,340,380,350],backgroundColor:'#e34948',borderRadius:3},{label:'Ricavi',data:[320,380,350,420,460,420],backgroundColor:'#2a78d6',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{display:false}},y:{ticks:{font:{size:11},callback:v=>v+'K'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+  const cantieri=['Via Roma','Centro Nord','Capannone','Ferretti','Palazzina B','Via Dante','Torre'];
+  new Chart(document.getElementById('chartAvanzamento'),{type:'bar',data:{labels:cantieri,datasets:[{label:'%',data:[78,45,92,15,62,38,51],backgroundColor:['#0ca30c','#fab219','#2a78d6','#fab219','#0ca30c','#e34948','#E8650A'],borderRadius:3,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.1)'}},y:{ticks:{font:{size:11}},grid:{display:false}}}}});
+  new Chart(document.getElementById('chartProduttivita'),{type:'line',data:{labels:['S1','S2','S3','S4','S5','S6','S7','S8'],datasets:[{label:'Ore',data:[680,710,695,720,685,735,705,730],borderColor:'#E8650A',backgroundColor:'rgba(232,101,10,0.08)',borderWidth:2,tension:0.4,pointRadius:3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{display:false}},y:{ticks:{font:{size:11}},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+  new Chart(document.getElementById('chartCosti'),{type:'doughnut',data:{labels:['Manodopera','Materiali','Mezzi','Subappalti'],datasets:[{data:[45,30,15,10],backgroundColor:['#2a78d6','#E8650A','#1baf7a','#888780'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:10,padding:8}}}}});
+}
+function initContCharts(){
+  if(window._contInit)return;window._contInit=true;
+  new Chart(document.getElementById('chartCassa'),{type:'line',data:{labels:['Gen','Feb','Mar','Apr','Mag','Giu'],datasets:[{label:'Entrate',data:[420,380,510,480,620,550],borderColor:'#0ca30c',borderWidth:2,tension:0.4,fill:false,pointRadius:3},{label:'Uscite',data:[280,310,290,340,380,350],borderColor:'#e34948',borderWidth:2,tension:0.4,fill:false,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{display:false}},y:{ticks:{font:{size:11},callback:v=>v+'K'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+}
+function initReportCharts(){
+  if(window._repInit)return;window._repInit=true;
+  new Chart(document.getElementById('chartRendimento'),{type:'bar',data:{labels:['Via Roma','C.Nord','Capannone','Ferretti'],datasets:[{data:[31,24,34,0],backgroundColor:['#0ca30c','#fab219','#2a78d6','#888780'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{display:false}},y:{ticks:{font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+  new Chart(document.getElementById('chartMezzi'),{type:'bar',data:{labels:['Autogrù','Escavatore','Furgone','Dumper','Betoniera'],datasets:[{label:'Ore/sett',data:[38,42,55,0,28],backgroundColor:'#E8650A',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{display:false}},y:{ticks:{font:{size:11}},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+  new Chart(document.getElementById('chartConfronto'),{type:'bar',data:{labels:['Gen','Feb','Mar','Apr','Mag','Giu'],datasets:[{label:'2026',data:[2380,2520,2490,2680,2840,2841],backgroundColor:'#E8650A',borderRadius:3},{label:'2025',data:[2100,2240,2180,2350,2480,2620],backgroundColor:'rgba(232,101,10,0.3)',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}},grid:{display:false}},y:{ticks:{font:{size:11}},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+}
+function sendAI(){
+  const inp=document.getElementById('ai-input');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  const chat=document.getElementById('ai-chat');
+  chat.innerHTML+=`<div style="display:flex;gap:8px;align-items:flex-start;flex-direction:row-reverse"><div style="width:24px;height:24px;border-radius:50%;background:#2a78d6;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;flex-shrink:0">MC</div><div style="background:#E8650A;border-radius:8px 0 8px 8px;padding:8px 12px;font-size:12px;line-height:1.5;max-width:85%;color:#fff">${msg}</div></div>`;
+  inp.value='';
+  setTimeout(()=>{
+    chat.innerHTML+=`<div style="display:flex;gap:8px;align-items:flex-start"><div style="width:24px;height:24px;border-radius:6px;background:#E8650A;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-robot" style="color:#fff;font-size:12px"></i></div><div style="background:var(--surface-0);border-radius:0 8px 8px 8px;padding:8px 12px;font-size:12px;line-height:1.5;max-width:85%">Analisi in corso… Clicca su <strong>"Pianifica ↗"</strong> per approfondire questa azione con Claude.</div></div>`;
+    chat.scrollTop=chat.scrollHeight;
+  },600);
+  chat.scrollTop=chat.scrollHeight;
+}
+setTimeout(initCharts,300);
+</script>
